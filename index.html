@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Grab School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+    <link rel="icon" type="image/jpg" href="images/grab.jpg">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/grab.jpg" alt="Logo">
+                <span>Grab School</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="foods.html">Foods</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-right">
+                <a href="admin/login.php" class="admin-link">Admin</a>
+                <div class="cart-container">
+                    <button class="cart-icon cart-toggle" onclick="toggleCart()" title="Cart">🛒
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <div class="cart-dropdown"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- fOOD sEARCH Section Starts Here -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <h1>Skip the Line, Savor the Time.</h1>
+                <p>Discover campus favorites and new cravings. Search dishes, browse categories, and order in seconds.</p>
+                <form class="search-bar" onclick="alert('Search demo - full PHP search on local server (index.php)'); return false;">
+                    <input type="search" placeholder="Search for food..." required>
+                    <button class="btn primary" type="submit">Search</button>
+                </form>
+            </div>
+            <div class="hero-media">
+                <img src="images/grabschool.jpg" alt="Delicious food collage">
+            </div>
+        </div>
+    </section>
+    <!-- fOOD sEARCH Section Ends Here -->
+
+    <!-- CAtegories Section Starts Here -->
+    <section class="home-categories">
+        <div class="container">
+            <header class="section-header">
+                <h2>Explore Categories</h2>
+                <a class="link" href="categories.html">View all</a>
+            </header>
+            <div class="grid three">
+                <a class="card category" href="category-foods.html">
+                    <img src="images/bgnoodle.jpg" alt="Noodle Dish">
+                    <span>Noodle Dish</span>
+                </a>
+                <a class="card category" href="drinks.html">
+                    <img src="images/coke.jpg" alt="Drinks">
+                    <span>Drinks</span>
+                </a>
+                <a class="card category" href="steamed.html">
+                    <img src="images/siopao.jpg" alt="Steamed">
+                    <span>Steamed</span>
+                </a>
+                <a class="card category" href="snacks.html">
+                    <img src="images/fries.jpg" alt="Snacks">
+                    <span>Snacks</span>
+                </a>
+                <a class="card category" href="desserts.html">
+                    <img src="images/choco.jpg" alt="Desserts">
+                    <span>Desserts</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Categories Section Ends Here -->
+
+    <!-- fOOD MEnu Section Starts Here -->
+    <section class="menu-preview">
+        <div class="container">
+            <header class="section-header">
+                <h2>Popular Dishes</h2>
+                <a class="link" href="foods.html">See all foods</a>
+            </header>
+            <div class="grid three">
+                <article class="card food">
+                    <img src="images/chilimansi.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Chilimansi)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a class="btn primary" href="checkout.html">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Chilimansi)', 50.00, 'images/chilimansi.jpg')">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="card food">
+                    <img src="images/waffle.jpg" alt="Waffle">
+                    <div class="food-info">
+                        <h3>Waffle</h3>
+                        <p class="price">₱80.00</p>
+                        <p class="muted">Sweet and soft waffle with syrup or chocolate.</p>
+                        <a class="btn primary" href="checkout.html">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Waffle', 80.00, 'images/waffle.jpg')">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="card food">
+                    <img src="images/fries.jpg" alt="Fries">
+                    <div class="food-info">
+                        <h3>Fries</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Fried potato fries served with ketchup.</p>
+                        <a class="btn primary" href="checkout.html">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Fries', 50.00, 'images/fries.jpg')">Add to Cart</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- fOOD Menu Section Ends Here -->
+
+    <!-- Social Section Starts Here -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <header class="section-header">
+                <div class="social-title">
+                    <h2 class="text-center">Stay Connected</h2>
+                </div>
+            </header>
+            <div class="social-links">
+                <a href="https://www.facebook.com/ArellanoUniversityOfficial" aria-label="Facebook" class="social-icon">
+                    <img src="https://img.icons8.com/fluent/48/000000/facebook-new.png" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/tatakarellano" aria-label="Instagram" class="social-icon">
+                    <img src="https://img.icons8.com/fluent/48/000000/instagram-new.png" alt="Instagram">
+                </a>
+                <a href="mailto:info@arellano.edu.ph" aria-label="Email" class="social-icon">
+                    <img src="https://img.icons8.com/fluent/48/000000/gmail.png" alt="Email">
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Social Section Ends Here -->
+
+    <!-- Footer Section Starts Here -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="text-center">&copy; All rights reserved by Grab School 2025-2026</p>
+        </div>
+    </footer>
+    <!-- Footer Section Ends Here -->
+
+    <script src="js/cart.js"></script>
+</body>
+</html>
