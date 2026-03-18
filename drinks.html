@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drinks - Grab School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+    <link rel="icon" type="image/jpg" href="images/grab.jpg">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="brand">
+                    <img src="images/grab.jpg" alt="Restaurant Logo">
+                    Grab School
+                </a>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="foods.html" class="active">Foods</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="header-right">
+                    <a href="admin/login.php" class="admin-link">Admin</a>
+                    <div class="cart-container">
+                        <button class="cart-icon cart-toggle" onclick="toggleCart()" title="Cart">🛒
+                            <span class="cart-badge">0</span>
+                        </button>
+                        <div class="cart-dropdown"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section style="padding: 30px 0; background: var(--surface);">
+        <div class="container">
+            <form action="food-search.php" method="POST" class="search-bar">
+                <input type="search" name="search" placeholder="Search for Food..." required>
+                <button type="submit" class="btn primary">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Food Menu Section -->
+     <section class="menu-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Drinks Menu</h2>
+            </div>
+
+            <div class="grid three">
+              <div class="card food">
+                    <img src="images/naturespring.jpg" alt="Water">
+                    <div class="food-info">
+                        <h3>Water</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Refreshing bottled water.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Water', 25.00, 'images/naturespring.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/coke.jpg" alt="Coke">
+                    <div class="food-info">
+                        <h3>Coke</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Refreshing carbonated drink.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Coke', 25.00, 'images/coke.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/sprite.jpg" alt="Sprite">
+                    <div class="food-info">
+                        <h3>Sprite</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Refreshing lemon-lime carbonated drink.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Sprite', 25.00, 'images/sprite.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/c2.jpg" alt="C2">
+                    <div class="food-info">
+                        <h3>C2</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Refreshing citrus-flavored carbonated drink.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('C2', 25.00, 'images/c2.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/reallife.jpg" alt="Real Life">
+                    <div class="food-info">
+                        <h3>Real Life</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Refreshing fruit-flavored carbonated drink.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Real Life', 25.00, 'images/reallife.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section class="contact">
+        <div class="container text-center">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+                <a href="https://www.facebook.com/share/1GG9mjoC3U/"><img src="https://img.icons8.com/fluent/50/000000/facebook-new.png" alt="Facebook" style="width: 40px; height: 40px;"></a>
+                <a href="https://www.instagram.com/tatakarellano/" aria-label="Instagram"><img src="https://img.icons8.com/fluent/48/000000/instagram-new.png" alt="Instagram" style="width: 40px; height: 40px;"></a>
+                <a href="mailto: info@arellano.edu.ph"><img src="https://img.icons8.com/fluent/48/000000/gmail.png" alt="Email" style="width: 40px; height: 40px;"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container text-center">
+            <p>All rights reserved by Grab School 2025-2026</p>
+        </div>
+    </footer>
+    <script src="js/cart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foods - Restaurant Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+    <link rel="icon" type="image/jpg" href="images/grab.jpg">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+<a href="index.php" class="brand">
+                    <img src="images/grab.jpg" alt="Restaurant Logo">
+                    Grab School
+                </a>
+                <nav class="nav">
+                    <a href="index.php">Home</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="foods.html" class="active">Foods</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+
+                <div class="header-right">
+                <a href="admin/login.php" class="admin-link">Admin</a>
+                <div class="cart-container">
+                    <button class="cart-icon cart-toggle" onclick="toggleCart()" title="Cart">🛒
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <div class="cart-dropdown"></div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+<section class="food-search-section">
+        <div class="container">
+            <form action="food-search.php" method="POST" class="search-bar">
+                <input type="search" name="search" placeholder="Search for Food..." required>
+                <button type="submit" class="btn primary">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Food Menu Section -->
+    <section class="menu-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Food Menu</h2>
+            </div>
+
+            <div class="grid three">
+              <div class="card food">
+                    <img src="images/chilimansi.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Chilimansi)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Chilimansi)', 50.00, 'images/chilimansi.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/sweetandspicy.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Sweet and Spicy)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Sweet and Spicy)', 50.00, 'images/sweetandspicy.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/extrahotchili.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Extra Hot Chili)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Extra Hot Chili)', 50.00, 'images/extrahotchili.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/original.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Original)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Original)', 50.00, 'images/original.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/chicken.jpg" alt="Noodles">
+                    <div class="food-info">
+                        <h3>Lucky Me Noodles (Chicken)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Hot noodle soup with vegetables and meat.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Lucky Me Noodles (Chicken)', 50.00, 'images/chicken.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/labuyo.jpg" alt="Noodles">
+                    <div class="food-info">
+                        <h3>Lucky Me Noodles (Labuyo)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Hot noodle soup with vegetables and meat.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Lucky Me Noodles (Labuyo)', 50.00, 'images/labuyo.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/lomi.jpg" alt="Noodles">
+                    <div class="food-info">
+                        <h3>Lucky Me Noodles (Lomi)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Hot noodle soup with vegetables and meat.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Lucky Me Noodles (Lomi)', 50.00, 'images/lomi.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                 <div class="card food">
+                    <img src="images/coke.jpg" alt="Coke">
+                    <div class="food-info">
+                        <h3>Coke</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Classic fizzy cola.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Coke', 25.00, 'images/coke.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/sprite.jpg" alt="Sprite">
+                    <div class="food-info">
+                        <h3>Sprite</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Refreshing lemon-lime soda.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Sprite', 25.00, 'images/sprite.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/naturespring.jpg" alt="Water">
+                    <div class="food-info">
+                        <h3>Water</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Pure and refreshing.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Water', 25.00, 'images/naturespring.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/c2.jpg" alt="C2">
+                    <div class="food-info">
+                        <h3>C2</h3>
+                        <p class="price">₱20.00</p>
+                        <p class="muted">Sweet iced tea drink.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('C2', 20.00, 'images/c2.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/reallife.jpg" alt="Real Life">
+                    <div class="food-info">
+                        <h3>Real Life</h3>
+                        <p class="price">₱30.00</p>
+                        <p class="muted">A refreshing blend of flavors.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Real Life', 30.00, 'images/reallife.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/siopao.jpg" alt="Siomai">
+                    <div class="food-info">
+                        <h3>Siomai</h3>
+                        <p class="price">₱40.00</p>
+                        <p class="muted">Soft steamed bun filled with pork or chicken.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Siopao', 40.00, 'images/siopao.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/siomai.jpg" alt="Siomai">
+                    <div class="food-info">
+                        <h3>Siomai</h3>
+                        <p class="price">₱40.00</p>
+                        <p class="muted">Steamed dumplings served with soy and calamansi.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Siomai', 40.00, 'images/siomai.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                  <div class="card food">
+                    <img src="images/fries.jpg" alt="French Fries">
+                    <div class="food-info">
+                        <h3>French Fries</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Fried potato fries served with ketchup.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('French Fries', 50.00, 'images/fries.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/kwekwek.jpg" alt="Kwek-Kwek">
+                    <div class="food-info">
+                        <h3>Kwek-Kwek</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Deep-fried quail eggs coated with flour and orange food coloring.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Kwek-Kwek', 25.00, 'images/kwekwek.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/squidball.jpg" alt="Squidball">
+                    <div class="food-info">
+                        <h3>Squidball</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Deep-fried squid balls served with sweet and spicy sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Squidball', 25.00, 'images/squidball.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/waffle.jpg" alt="Waffle">
+                    <div class="food-info">
+                        <h3>Waffle</h3>
+                        <p class="price">₱80.00</p>
+                        <p class="muted">Sweet and soft waffle with syrup or chocolate.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Waffle', 80.00, 'images/waffle.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/turon.jpg" alt="Turon">
+                    <div class="food-info">
+                        <h3>Turon</h3>
+                        <p class="price">₱35.00</p>
+                        <p class="muted">Sweet fried banana rolls wrapped in thin pastry.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Turon', 35.00, 'images/turon.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/lshanghai.jpg" alt="Lumpiang Shanghai">
+                    <div class="food-info">
+                        <h3>Lumpiang Shanghai</h3>
+                        <p class="price">₱40.00</p>
+                        <p class="muted">Crispy spring rolls filled with ground pork and vegetables.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Lumpiang Shanghai', 40.00, 'images/lshanghai.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/hotdog.jpg" alt="Hotdog">
+                    <div class="food-info">
+                        <h3>Hotdog</h3>
+                        <p class="price">₱30.00</p>
+                        <p class="muted">Grilled or fried sausage with ketchup and mustard.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Hotdog', 30.00, 'images/hotdog.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/fishball.jpg" alt="Fishball">
+                    <div class="food-info">
+                        <h3>Fishball</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Deep-fried fish balls with sweet and spicy sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Fishball', 25.00, 'images/fishball.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/kikiam.jpg" alt="Kikiam">
+                    <div class="food-info">
+                        <h3>Kikiam</h3>
+                        <p class="price">₱25.00</p>
+                        <p class="muted">Deep fried meat roll sliced and served with sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Kikiam', 25.00, 'images/kikiam.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                  <div class="card food">
+                    <img src="images/choco.jpg" alt="Chocolate">
+                    <div class="food-info">
+                        <h3>Chocolate Ice Cream</h3>
+                        <p class="price">₱40.00</p>
+                        <p class="muted">Rich and creamy chocolate dessert.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Chocolate Ice Cream', 40.00, 'images/choco.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/strawberry.jpg" alt="Strawberry">
+                    <div class="food-info">
+                        <h3>Strawberry Ice Cream</h3>
+                        <p class="price">₱40.00</p>
+                        <p class="muted">Delicious and refreshing strawberry dessert.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Strawberry Ice Cream', 40.00, 'images/strawberry.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/coffee.jpg" alt="Coffee">
+                    <div class="food-info">
+                        <h3>Coffee Ice Cream</h3>
+                        <p class="price">₱40.00</p>
+                        <p class="muted">Delicious and refreshing coffee dessert.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Coffee Ice Cream', 40.00, 'images/coffee.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/milk.jpg" alt="Milk">
+                    <div class="food-info">
+                        <h3>Milk Ice Cream</h3>
+                        <p class="price">₱40.00</p>
+                        <p class="muted">Delicious and refreshing milk dessert.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Milk Ice Cream', 40.00, 'images/milk.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section class="contact">
+<?php include('partials-front/footer.php'); ?>
+
+
+

@@ -1,0 +1,585 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #168039 0%, #6FAA78 100%);
+    min-height: 100vh;
+}
+
+.wrapper{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.clearfix{
+    float: none;
+    clear:both;
+}
+
+/* McDonald's Style Menu */
+.menu {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(22, 128, 57, 0.2);
+    border: 3px solid #168039;
+}
+
+.menu .wrapper {
+    padding: 0;
+}
+
+.menu ul{
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.menu ul li{
+    margin: 0 20px;
+}
+
+.menu ul li a{
+    text-decoration: none;
+    font-weight: 700;
+    color: #168039;
+    padding: 12px 24px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu ul li a:hover{
+    color: white;
+    background: #528159;
+}
+
+/* Main Content - McDonald's Style */
+.main-content{
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(22, 128, 57, 0.15);
+    border: 3px solid #6FAA78;
+}
+
+.main-content h1 {
+    color: #168039;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.main-content h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 6px;
+    background: linear-gradient(90deg, #168039, #6FAA78);
+    border-radius: 3px;
+}
+
+/* Form Styling - McDonald's App Style */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(22, 128, 57, 0.2);
+    border: 3px solid #6FAA78;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #168039;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.password-input-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.password-input-wrapper input[type="text"],
+.password-input-wrapper input[type="password"] {
+    width: 100%;
+    padding: 15px 20px;
+    padding-right: 50px;
+    border: 3px solid #6FAA78;
+    border-radius: 15px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: white;
+    outline: none;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.password-input-wrapper input[type="text"]:focus,
+.password-input-wrapper input[type="password"]:focus {
+    border-color: #168039;
+    box-shadow: 0 0 0 4px rgba(111, 170, 120, 0.3);
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 15px 20px;
+    border: 3px solid #6FAA78;
+    border-radius: 15px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: white;
+    outline: none;
+    font-weight: 600;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: #168039;
+    box-shadow: 0 0 0 4px rgba(111, 170, 120, 0.3);
+    transform: translateY(-2px);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3em;
+    color: #168039;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.password-toggle:hover {
+    color: #6FAA78;
+    transform: translateY(-50%) scale(1.2);
+}
+
+.password-toggle:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #168039, #528159);
+    color: white;
+    padding: 15px 40px;
+    border: 3px solid #6FAA78;
+    border-radius: 25px;
+    font-size: 1.2em;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 15px rgba(22, 128, 57, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+
+.btn-primary:hover {
+    border-color: #168039;
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+/* Enhanced Table Styling - McDonald's Style */
+.tbl-full {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(22, 128, 57, 0.15);
+    border: 3px solid #6FAA78;
+}
+
+table tr th {
+    border-bottom: 3px solid #168039;
+    padding: 20px;
+    text-align: center;
+    font-weight: 900;
+    color: #2C3E50;
+    background: linear-gradient(90deg, #E8F5E8, #C8E6C9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+table tr th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #168039, #528159);
+}
+
+table tr td {
+    padding: 20px;
+    border-bottom: 2px solid #E8F5E8;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+table tr:hover td {
+    background: rgba(111, 170, 120, 0.1);
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Action buttons in tables */
+table tr td a {
+    margin-right: 8px;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.action-buttons a {
+    margin: 0;
+}
+
+.btn-secondary{
+    background: linear-gradient(135deg, #6FAA78, #528159);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    border: 2px solid #168039;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(111, 170, 120, 0.3);
+}
+
+.btn-secondary:hover{
+    box-shadow: 0 6px 20px rgba(111, 170, 120, 0.5);
+    background: linear-gradient(135deg, #528159, #168039);
+}
+
+.btn-danger{
+    background: linear-gradient(135deg, #168039, #528159);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    border: 2px solid #6FAA78;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(22, 128, 57, 0.4);
+}
+
+.btn-danger:hover{
+    box-shadow: 0 6px 20px rgba(22, 128, 57, 0.6);
+    background: linear-gradient(135deg, #528159, #168039);
+}
+
+/* Alert Messages - McDonald's Style */
+.success{
+    color: #168039;
+    font-weight: 900;
+    padding: 20px 25px;
+    margin: 20px 0;
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    border: 3px solid #168039;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(22, 128, 57, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.error{
+    color: white;
+    font-weight: 900;
+    padding: 20px 25px;
+    margin: 20px 0;
+    background: linear-gradient(135deg, #528159, #168039);
+    border: 3px solid #168039;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(22, 128, 57, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Dashboard Boxes - McDonald's Style */
+.box-4{
+    width: calc(25% - 20px);
+    background: linear-gradient(135deg, #6FAA78, #528159);
+    margin: 10px;
+    padding: 30px 20px;
+    float: left;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(22, 128, 57, 0.2);
+    border: 3px solid #168039;
+    position: relative;
+    overflow: hidden;
+}
+
+.box-4::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: all 0.5s;
+}
+
+.box-4:hover::before {
+    animation: shine 1.5s ease-in-out;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.box-4:hover {
+    box-shadow: 0 15px 35px rgba(22, 128, 57, 0.4);
+}
+
+.box-4 h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    color: #168039;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer - McDonald's Style */
+.footer{
+    background: linear-gradient(135deg, #168039, #528159);
+    backdrop-filter: blur(10px);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 8px 32px rgba(22, 128, 57, 0.3);
+    border: 3px solid #6FAA78;
+}
+
+.footer a {
+    color: #6FAA78;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer a:hover {
+    color: white;
+    text-decoration: underline;
+    text-shadow: 0 0 10px rgba(111, 170, 120, 0.8);
+}
+
+.text-center{
+    text-align: center;
+}
+
+/* Login Page Styling */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #168039 0%, #6FAA78 100%);
+    padding: 20px;
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 50px 40px;
+    box-shadow: 0 15px 35px rgba(22, 128, 57, 0.3);
+    border: 3px solid #6FAA78;
+    max-width: 500px;
+    width: 100%;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-header h1 {
+    color: #168039;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.login-header p {
+    color: #6FAA78;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.login-form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #6FAA78;
+    box-shadow: 0 8px 20px rgba(22, 128, 57, 0.15);
+}
+
+.login-form-container .form-group {
+    margin-bottom: 25px;
+}
+
+.login-form-container .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #168039;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.login-form-container input[type="text"],
+.login-form-container input[type="password"] {
+    width: 100%;
+    padding: 15px 20px;
+    border: 3px solid #6FAA78;
+    border-radius: 15px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: white;
+    outline: none;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.login-form-container input[type="text"]:focus,
+.login-form-container input[type="password"]:focus {
+    border-color: #168039;
+    box-shadow: 0 0 0 4px rgba(111, 170, 120, 0.3);
+}
+
+.login-form-container .btn-primary {
+    margin-top: 10px;
+}
+
+.logout-link {
+    color: white !important;
+    background: linear-gradient(135deg, #6FAA78, #528159) !important;
+    padding: 12px 24px !important;
+    border-radius: 25px !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    box-shadow: 0 4px 15px rgba(111, 170, 120, 0.3) !important;
+    display: inline-block !important;
+}
+
+.logout-link:hover {
+    box-shadow: 0 6px 20px rgba(111, 170, 120, 0.5) !important;
+    background: linear-gradient(135deg, #528159, #168039) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .menu ul {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+
+    .menu ul li {
+        margin: 5px 0;
+    }
+
+    .main-content {
+        padding: 20px;
+        margin: 15px;
+    }
+
+    .form-container {
+        padding: 20px;
+        margin: 0;
+    }
+
+    .box-4 {
+        width: calc(50% - 20px);
+    }
+
+    .main-content h1 {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .box-4 {
+        width: calc(100% - 20px);
+    }
+
+    .wrapper {
+        padding: 10px;
+    }
+}

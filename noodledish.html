@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noodle Dish - Grab School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+    <link rel="icon" type="image/jpg" href="images/grab.jpg">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="brand">
+                    <img src="images/grab.jpg" alt="Restaurant Logo">
+                    Grab School
+                </a>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="foods.html" class="active">Foods</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="header-right">
+                    <a href="admin/login.php" class="admin-link">Admin</a>
+                    <div class="cart-container">
+                        <button class="cart-icon cart-toggle" onclick="toggleCart()" title="Cart">🛒
+                            <span class="cart-badge">0</span>
+                        </button>
+                        <div class="cart-dropdown"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section style="padding: 30px 0; background: var(--surface);">
+        <div class="container">
+            <form action="food-search.php" method="POST" class="search-bar">
+                <input type="search" name="search" placeholder="Search for Food..." required>
+                <button type="submit" class="btn primary">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Food Menu Section -->
+     <section class="menu-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Noodle Dish Menu</h2>
+            </div>
+
+            <div class="grid three">
+              <div class="card food">
+                    <img src="images/chilimansi.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Chilimansi)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Chilimansi)', 50.00, 'images/chilimansi.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/sweetandspicy.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Sweet and Spicy)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Sweet and Spicy)', 50.00, 'images/sweetandspicy.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/extrahotchili.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Extra Hot Chili)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Extra Hot Chili)', 50.00, 'images/extrahotchili.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/original.jpg" alt="Pancit Canton">
+                    <div class="food-info">
+                        <h3>Pancit Canton (Original)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Stir-fried noodles with savory sauce.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Pancit Canton (Original)', 50.00, 'images/original.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/chicken.jpg" alt="Noodles">
+                    <div class="food-info">
+                        <h3>Lucky Me Noodles (Chicken)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Hot noodle soup with vegetables and meat.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Lucky Me Noodles (Chicken)', 50.00, 'images/chicken.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/labuyo.jpg" alt="Noodles">
+                    <div class="food-info">
+                        <h3>Lucky Me Noodles (Labuyo)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Hot noodle soup with vegetables and meat.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Lucky Me Noodles (Labuyo)', 50.00, 'images/labuyo.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="card food">
+                    <img src="images/lomi.jpg" alt="Noodles">
+                    <div class="food-info">
+                        <h3>Lucky Me Noodles (Lomi)</h3>
+                        <p class="price">₱50.00</p>
+                        <p class="muted">Hot noodle soup with vegetables and meat.</p>
+                        <a href="order.html" class="btn primary">Order Now</a>
+                        <button class="add-to-cart" onclick="addToCart('Lucky Me Noodles (Lomi)', 50.00, 'images/lomi.jpg')">Add to Cart</button>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Add more noodle items here -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section class="contact">
+        <div class="container text-center">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+                <a href="https://www.facebook.com/share/1GG9mjoC3U/"><img src="https://img.icons8.com/fluent/50/000000/facebook-new.png" alt="Facebook" style="width: 40px; height: 40px;"></a>
+                <a href="https://www.instagram.com/tatakarellano/" aria-label="Instagram"><img src="https://img.icons8.com/fluent/48/000000/instagram-new.png" alt="Instagram" style="width: 40px; height: 40px;"></a>
+                <a href="mailto: info@arellano.edu.ph"><img src="https://img.icons8.com/fluent/48/000000/gmail.png" alt="Email" style="width: 40px; height: 40px;"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container text-center">
+            <p>All rights reserved by Grab School 2025-2026</p>
+        </div>
+    </footer>
+    <script src="js/cart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connected Cart - Grab School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.php">
+                <img src="images/grab.jpg" alt="Logo">
+                Grab School
+            </a>
+            <nav class="nav">
+                <a href="index.php">Home</a>
+            </nav>
+            <div class="header-right">
+                <a href="admin/login.php" class="admin-link">Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+<h1 class="hero-title">Order Form & Cart</h1>
+        <div class="cart-grid">
+            <!-- Order Form -->
+            <div class="form-section">
+                <h2>Add Food to Cart</h2>
+                <form id="orderForm">
+<div class="food-preview">
+src="images/fries.jpg" alt="Food" class="food-preview-img">
+                        <div>
+                            <h3 id="foodName">French Fries</h3>
+                            <p id="foodPrice" class="price">₱50.00 / each</p>
+                        </div>
+                    </div>
+                    <label>Quantity:</label>
+value="1" class="qty-input">
+type="submit" class="btn primary btn-full">Add to Cart</button>
+                </form>
+            </div>
+
+            <!-- Connected Cart -->
+            <div class="cart-section">
+                <h2>Your Cart (<span id="cartCount">0</span> items)</h2>
+id="cartItems" class="cart-items-list"></div>
+<div class="cart-total-row">
+                    Total: <span id="totalPrice">₱0.00</span>
+                </div>
+onclick="goCheckout()" class="btn primary btn-full" style="margin-top:12px;">Proceed to Checkout</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function addToCart() {
+            const name = document.getElementById('foodName').textContent;
+            const price = parseFloat(document.getElementById('foodPrice').textContent.match(/[\d.]+/)[0]);
+            const img = document.getElementById('foodImg').src.split('/').pop();
+            const qty = parseInt(document.getElementById('quantity').value);
+
+            // Add or update cart
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({name, price, img, qty});
+            }
+            saveCart();
+            renderCart();
+            alert(`${qty}x ${name} added!`);
+            document.getElementById('quantity').value = 1;
+        }
+
+        function renderCart() {
+            const count = document.getElementById('cartCount');
+            const items = document.getElementById('cartItems');
+            const total = document.getElementById('totalPrice');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            count.textContent = totalItems;
+            
+            items.innerHTML = cart.map(item => `
+class="cart-item-row">
+class="cart-item-preview">
+src="${item.img}" class="cart-item-img">
+                        <div>
+class="cart-item-name">${item.name}</div>
+class="cart-item-details">${item.qty} x ₱${item.price.toFixed(2)}</div>
+                        </div>
+                    </div>
+class="cart-item-price">₱${(item.qty * item.price).toFixed(2)}</div>
+                </div>
+            `).join('') || '<p style="color: var(--muted);">No items yet</p>';
+            
+            total.textContent = '₱' + cart.reduce((sum, item) => sum + (item.qty * item.price), 0).toFixed(2);
+        }
+
+        function goCheckout() {
+            if (cart.length) {
+                window.location.href = 'checkout.html';
+            } else {
+                alert('Cart empty!');
+            }
+        }
+
+        // Form submit
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            addToCart();
+        });
+
+        // Load cart
+        renderCart();
+    </script>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>All rights reserved by Grab School 2025-2026</p>
+        </div>
+    </footer>
+</body>
+</html>

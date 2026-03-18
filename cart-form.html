@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Form - Grab School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/grab.jpg" alt="Logo">
+                Grab School
+            </a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="container" style="padding: 40px 0; max-width: 600px; margin: auto;">
+        <h2>Cart Form</h2>
+        <form id="cartForm" class="card" style="padding: 24px;">
+            <div style="display: flex; gap: 16px; margin-bottom: 20px;">
+                <img id="foodImg" src="images/fries.jpg" alt="Food" style="width: 120px; height: 120px; object-fit: cover; border-radius: 12px;">
+                <div>
+                    <h3 id="foodName">French Fries</h3>
+                    <p id="foodPrice" class="price">₱50.00</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: center;">
+                <label>Quantity:</label>
+                <input type="number" id="quantity" min="1" value="1" style="width: 80px; padding: 8px;">
+            </div>
+            <button type="submit" class="btn primary" style="width: 100%; margin-top: 20px;">Add to Cart</button>
+        </form>
+    </section>
+
+    <script>
+        document.getElementById('cartForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('foodName').textContent;
+            const price = parseFloat(document.getElementById('foodPrice').textContent.replace('₱', ''));
+            const img = document.getElementById('foodImg').src.split('/').pop();
+            const qty = parseInt(document.getElementById('quantity').value);
+            
+            // Simulate add to cart
+            console.log('Added:', {name, price, img, qty});
+            alert(`${qty} x ${name} added to cart!`);
+        });
+    </script>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p style="text-align: center;">All rights reserved by Grab School 2025-2026</p>
+        </div>
+    </footer>
+</body>
+</html>

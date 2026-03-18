@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Grab School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+    <link rel="icon" type="image/jpg" href="images/grab.jpg">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.php" class="brand">
+                    <img src="images/grab.jpg" alt="Logo">
+                    Grab School
+                </a>
+                <nav class="nav">
+                    <a href="index.php">Home</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="foods.html">Foods</a>
+                </nav>
+                <div class="header-right">
+                    <a href="admin/login.php" class="admin-link">Admin</a>
+                    <div class="cart-container">
+                        <button class="cart-icon cart-toggle" onclick="toggleCart()" title="Cart">🛒
+                            <span class="cart-badge">0</span>
+                        </button>
+                        <div class="cart-dropdown"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="order-section">
+        <div class="container">
+            <h2 class="text-center">Shopping Cart</h2>
+            <div class="grid">
+                <!-- Cart Items -->
+                <div class="card">
+                    <h3>Your Items (<span id="cart-count">0</span>)</h3>
+                    <div id="cart-items"></div>
+                    <div class="cart-total" id="cart-total">Total: ₱0.00</div>
+                </div>
+                
+                <!-- Quick Checkout -->
+                <div class="card">
+                    <h3>Quick Checkout</h3>
+                    <button onclick="checkout()" class="btn primary" id="checkout-btn" style="width:100%;margin-top:10px;">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<script src="js/cart.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartUI(); // Handles badge, dropdown, and dedicated cart render via renderDedicatedCart()
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+<p class="text-center">All rights reserved by Grab School 2025-2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>

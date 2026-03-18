@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improved Cart - Grab School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+    <style>
+        .cart-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .cart-actions {
+            padding: 16px;
+            border-top: 1px solid #eef2f7;
+            background: var(--surface);
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/grab.jpg" alt="Logo">
+                Grab School
+            </a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="cart.html">Cart</a>
+            </nav>
+            <div class="header-right">
+                <a href="admin/login.php" class="admin-link">Admin</a>
+                <div class="cart-container">
+                    <button class="cart-icon cart-toggle" onclick="toggleCartDropdown()" title="Cart">🛒
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 0; max-width: 800px; margin: auto;">
+        <h1 style="text-align: center; margin-bottom: 32px;">Shopping Cart</h1>
+        <div id="cartContainer" style="display: none;">
+            <div id="cartList" class="cart-list"></div>
+            <div class="cart-actions">
+                <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 16px;">
+                    Total: <span id="cartTotal">₱0.00</span>
+                </div>
+                <button onclick="checkout()" class="btn primary" style="width: 100%;">Checkout</button>
+                <button onclick="clearCart()" class="btn secondary" style="width: 100%; margin-top: 8px;">Clear Cart</button>
+            </div>
+        </div>
+        <div id="emptyCart" style="text-align: center; color: var(--muted); display: none;">
+            <p>Your cart is empty</p>
+            <a href="index.html" class="btn primary">Continue Shopping</a>
+        </div>
+    </main>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function updateBadge() {
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartList');
+            const container = document.getElementById('cartContainer');
+            const empty = document.getElementById('emptyCart');
+            const total = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                container.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+            
+            container.style.display = 'block';
+            empty.style.display = 'none';
+            
+            list.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p>₱${item.price.toFixed(2)} each</p>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                            <button onclick="removeItem('${item.id}')" style="margin-left: auto; background: #ef4444; color: white;">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            total.textContent = '₱' + cart.reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                saveCart();
+                renderCart();
+                updateBadge();
+            }
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            renderCart();
+            updateBadge();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCart();
+            renderCart();
+            updateBadge();
+        }
+
+        function checkout() {
+            if (cart.length) window.location.href = 'checkout.html';
+        }
+
+        function toggleCartDropdown() {
+            const container = document.getElementById('cartContainer');
+            container.style.display = container.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Load
+        window.addEventListener('load', () => {
+            renderCart();
+            updateBadge();
+        });
+    </script>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>All rights reserved by Grab School 2025-2026</p>
+        </div>
+    </footer>
+</body>
+</html>
